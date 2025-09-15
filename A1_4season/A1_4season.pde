@@ -1,0 +1,341 @@
+int x=0,y=350,h,w=80,stage=0;
+void setup(){
+    size(500,500);
+}
+void draw(){
+    background(255);
+    if(1==all_season()){
+        spring_season(h,y,w);
+        y+=2;
+        w+=1;
+        h=400;
+        if(y>460){
+            y=300;
+        }
+        if(w>130){
+            w=80;
+        }
+    }
+    if(2==all_season()){
+        int b=350;
+        summer_season(x,b);
+        x+=2;
+        if(x>width){
+            x=0;
+        }
+    }
+    if(3==all_season()){
+        fall_season(h,y);
+        y+=2;
+        h=400;
+        if(y>460){
+            y=300;
+        }
+    }
+    if(4==all_season()){
+        winter_season(h,y);
+        y+=3;
+        h=0;
+        if(y>height){
+            y=300;
+        }
+    }
+}
+int all_season(){
+    if((mouseX>width/2)&(mouseY>height/2)){
+        stage=3;
+    }
+    if((mouseX>width/2)&(mouseY<height/2)){
+        stage=2;
+    }
+    if((mouseX<width/2)&(mouseY>height/2)){
+        stage=4;
+    }
+    if((mouseX<width/2)&(mouseY<height/2)){
+        stage=1;
+    }return stage;
+}
+void summer_season(int x,int y){
+    int a=250,b=380,c=80,d=350;
+    sun(x,y);
+    sun_flower(a,b);
+    sun_flower(a-40,b);
+    sun_flower(a+200,b);
+    sun_flower(a+160,b);
+    sun_flower(a+80,b);
+    sun_flower(a+40,b);
+    sun_flower(a-15,b-50);
+    sun_flower(a+185,b-50);
+    sun_flower(a+65,b-50);
+    sun_flower(a+25,b-50);
+    house(c,d);
+    tree(c,d);
+}
+void spring_season(int x,int y,int z){
+    int a=250,b=250,c=80,d=350;
+    house(c,d);
+    sakura(x,y);
+    sakura(x-50,y+10);
+    sakura(x-25,y-5);
+    sakura(x+25,y+5);
+    sakura(x-75,y-10);
+    sakura(x-100,y+5);
+    sakura(x-55,y+60);
+    sakura(x-30,y+40);
+    sakura(x+15,y+30);
+    sakura(x-70,y+35);
+    sakura(x-90,y+50);
+    small_tree(c,d,z);
+    butterfly(a+150,b);
+    butterfly(a-10,b+50);
+    butterfly(a+100,b-80);
+    butterfly(a-50,b-100);
+    butterfly(a-180,b-180);
+    butterfly(a+50,b);
+    butterfly(a+80,b+100);
+    butterfly(a+191,b-190);
+    butterfly(a-20,b-160);
+    butterfly(a-50,b+150);
+}
+void fall_season(int x,int y){
+    int a=250,b=400,c=80,d=350;
+    house(c,d);
+    fall_tree(c,d);
+    maple(x,y);
+    maple(x-20,y-10);
+    maple(x-40,y+10);
+    maple(x+20,y-20);
+    maple(x-60,y-5);
+    maple(x-80,y+20);
+    maple(x-100,y-30);
+}
+void winter_season(int x,int y){
+    int a=250,b=440,c=80,d=350,i=1;
+    house(c,d);
+    winter_tree(c,d);
+    snowman(a,b);
+    while(i<15){
+        ellipse(x+30,y+50,3,3);
+        ellipse(x,y,3,3);
+        ellipse(x+10,y-80,3,3);
+        ellipse(x+30,y-160,3,3);
+        ellipse(x+50,y-240,3,3);
+        ellipse(x+10,y-320,3,3);
+        ellipse(x+30,y-400,3,3);
+        ellipse(x+50,y-480,3,3);
+        x+=50;
+        y-=30;
+        i+=1;
+    }
+}
+void house(int x,int y){
+    line(x,y,x,y+100);
+    line(x+100,y,x+100,y+100);
+    line(x-30,y+100,x+130,y+100);
+    line(x-20,y+20,x+50,y-50);
+    line(x+120,y+20,x+50,y-50);
+    line(x-30,y+20,x+50,y-60);
+    line(x+130,y+20,x+50,y-60);
+    line(x-20,y+20,x-30,y+20);
+    line(x+120,y+20,x+130,y+20);
+    line(x,y-10,x,y-60);
+    line(x+15,y-25,x+15,y-60);
+    line(x,y-60,x+15,y-60);
+    line(x+35,y+100,x+35,y+50);
+    line(x+65,y+100,x+65,y+50);
+    line(x+35,y+50,x+65,y+50);
+    ellipse(x+60,y+75,5,5);
+    ellipse(x+50,y,35,35);
+    line(x+33,y,x+67,y);
+    line(x+50,y+17,x+50,y-17);
+}
+void tree(int x,int y){
+    line(x+220,y+110,x+350,y+110);
+    line(x+270,y+100,x+275,y-50);
+    line(x+270,y+100,x+250,y+110);
+    line(x+300,y+100,x+295,y-50);
+    line(x+300,y+100,x+320,y+110);
+    ellipse(x+250,y-100,150,150);
+    ellipse(x+320,y-100,150,150);
+    ellipse(x+320,y-180,150,150);
+    ellipse(x+250,y-180,150,150); 
+    ellipse(x+285,y-140,180,180);
+}
+void small_tree(int x,int y,int z){
+    line(x+220,y+110,x+350,y+110);
+    line(x+275,y+100,x+280,y-50);
+    line(x+275,y+100,x+260,y+110);
+    line(x+295,y+100,x+290,y-50);
+    line(x+295,y+100,x+310,y+110);
+    ellipse(x+250,y-70,z,z);
+    ellipse(x+320,y-70,z,z);
+    ellipse(x+320,y-150,z,z);
+    ellipse(x+250,y-150,z,z); 
+    ellipse(x+285,y-110,z+30,z+30);
+}
+void fall_tree(int x,int y){
+    line(x+220,y+110,x+350,y+110);
+    line(x+270,y+100,x+275,y-50);
+    line(x+270,y+100,x+250,y+110);
+    line(x+300,y+100,x+295,y-50);
+    line(x+300,y+100,x+320,y+110);
+    line(x+210,y-90,x+275,y-50);
+    line(x+210,y-90,x+275,y-70);
+    line(x+360,y-90,x+295,y-50);
+    line(x+360,y-90,x+295,y-70);
+    line(x+285,y-150,x+295,y-70);
+    line(x+285,y-150,x+275,y-70);
+}
+void sun(int x,int y){
+    ellipse(x+30,y-250,80,80);
+    line(x+20,y-205,x+30,y-170);
+    line(x+40,y-205,x+30,y-170);
+    line(x+20,y-205,x+40,y-205);
+    line(x+20,y-295,x+30,y-330);
+    line(x+40,y-295,x+30,y-330);
+    line(x+40,y-295,x+20,y-295);
+    line(x+75,y-240,x+110,y-250);
+    line(x+75,y-260,x+110,y-250);
+    line(x+75,y-260,x+75,y-240);
+    line(x-15,y-240,x-50,y-250);
+    line(x-15,y-260,x-50,y-250);
+    line(x-15,y-260,x-15,y-240);
+    line(x+70,y-280,x+60,y-290);
+    line(x+70,y-280,x+100,y-320);
+    line(x+100,y-320,x+60,y-290);
+    line(x-10,y-280,x,y-290);
+    line(x-10,y-280,x-40,y-320);
+    line(x-40,y-320,x,y-290);
+    line(x-10,y-220,x,y-210);
+    line(x-10,y-220,x-40,y-180);
+    line(x-40,y-180,x,y-210);
+    line(x+70,y-220,x+60,y-210);
+    line(x+70,y-220,x+100,y-180);
+    line(x+100,y-180,x+60,y-210);
+}
+void sakura(int x,int y){
+    line(x-2,y,x-5,y-5);
+    line(x,y-8,x-5,y-5);
+    line(x,y-8,x+5,y-6);
+    line(x+10,y,x+5,y-6);
+    line(x-2,y,x-5,y+5);
+    line(x,y+8,x-5,y+5);
+    line(x,y+8,x+5,y+6);
+    line(x+10,y,x+5,y+6);
+}
+void sun_flower(int x,int y){
+    line(x-10,y+50,x+10,y+50);
+    line(x,y+15,x,y+50);
+    ellipse(x+5,y+35,10,5);
+    ellipse(x-5,y+25,10,5);
+    line(x,y-5,x+5,y);
+    line(x,y-5,x+15,y-15);
+    line(x+5,y,x+15,y-15);
+    line(x,y-5,x-5,y);
+    line(x,y-5,x-15,y-15);
+    line(x-5,y,x-15,y-15);
+    line(x,y+5,x-5,y);
+    line(x,y+5,x-15,y+15);
+    line(x-5,y,x-15,y+15);
+    line(x,y+5,x+5,y);
+    line(x,y+5,x+15,y+15);
+    line(x+5,y,x+15,y+15);
+    line(x-5,y+5,x+5,y+5);
+    line(x,y+15,x-5,y+5);
+    line(x,y+15,x+5,y+5);
+    line(x-5,y-5,x+5,y-5);
+    line(x,y-15,x-5,y-5);
+    line(x,y-15,x+5,y-5);
+    line(x-5,y+5,x-5,y-5);
+    line(x-15,y,x-5,y+5);
+    line(x-15,y,x-5,y-5);
+    line(x+5,y+5,x+5,y-5);
+    line(x+15,y,x+5,y+5);
+    line(x+15,y,x+5,y-5);
+    ellipse(x,y,10,10);
+}
+void maple(int x,int y){
+    line(x+5,y,x+15,y);
+    line(x+5,y,x+8,y+10);
+    line(x+5,y,x+8,y-10);
+    line(x+8,y-10,x,y-5);
+    line(x+8,y+10,x+3,y+5);
+    line(x-5,y-10,x+3,y-5);
+    line(x-5,y+10,x,y+5);
+    line(x-5,y-10,x-2,y-4);
+    line(x-5,y+10,x-2,y+4);
+    line(x-10,y,x-2,y-4);
+    line(x-10,y,x-2,y+4);
+}
+void winter_tree(int x,int y){
+    line(x+220,y+110,x+350,y+110);
+    line(x+270,y+110,x+273,y+80);
+    line(x+300,y+110,x+297,y+80);
+    line(x+220,y+80,x+350,y+80);
+    line(x+220,y+80,x+250,y+30);
+    line(x+350,y+80,x+320,y+30);
+    line(x+250,y+30,x+240,y+30);
+    line(x+320,y+30,x+330,y+30);
+    line(x+240,y+30,x+260,y-20);
+    line(x+330,y+30,x+310,y-20);
+    line(x+250,y-20,x+260,y-20);
+    line(x+320,y-20,x+310,y-20);
+    line(x+250,y-20,x+270,y-70);
+    line(x+320,y-20,x+300,y-70);
+    line(x+260,y-70,x+270,y-70);
+    line(x+310,y-70,x+300,y-70);
+    line(x+260,y-70,x+285,y-120);
+    line(x+310,y-70,x+285,y-120);
+    line(x+220,y+80,x+330,y+50);
+    line(x+240,y+30,x+318,y);
+    line(x+250,y-20,x+309,y-50);
+    line(x+260,y-70,x+300,y-90);
+    ellipse(x+285,y-70,10,10);
+    ellipse(x+285,y+10,10,10);
+    ellipse(x+285,y-30,10,10);
+    ellipse(x+285,y+50,10,10);
+    line(x+275,y-115,x+285,y-120);
+    line(x+295,y-115,x+285,y-120);
+    line(x+275,y-115,x+280,y-125);
+    line(x+295,y-115,x+290,y-125);
+    line(x+270,y-130,x+280,y-125);
+    line(x+300,y-130,x+290,y-125);
+    line(x+270,y-130,x+281,y-132);
+    line(x+300,y-130,x+289,y-132);
+    line(x+285,y-142,x+281,y-132);
+    line(x+285,y-142,x+289,y-132);
+}
+void snowman(int x,int y){
+    ellipse(x,y,20,20);
+    ellipse(x,y-17,15,15);
+    ellipse(x,y-31,12,12);
+    ellipse(x,y-20,2,2);
+    ellipse(x,y-14,2,2);
+    ellipse(x,y-6,2,2);
+    ellipse(x-2,y-32,1,1);
+    ellipse(x+2,y-32,1,1);
+    line(x-2,y-30,x,y-28);
+    line(x+2,y-30,x,y-28);
+    line(x+7,y-17,x+17,y-20);
+    line(x-7,y-17,x-17,y-20);
+    line(x+8,y-37,x-8,y-37);
+    line(x+5,y-37,x+5,y-42);
+    line(x-5,y-37,x-5,y-42);
+    line(x+5,y-42,x-5,y-42);
+}
+void butterfly(int x,int y){
+    line(x,y,x+5,y+10);
+    line(x,y,x-5,y+10);
+    line(x+8,y+5,x+5,y+10);
+    line(x-8,y+5,x-5,y+10);
+    line(x+8,y+5,x,y);
+    line(x-8,y+5,x,y);
+    line(x+8,y-2,x,y);
+    line(x-8,y-2,x,y);
+    line(x+8,y-2,x+10,y-10);
+    line(x-8,y-2,x-10,y-10);
+    line(x+5,y-8,x+10,y-10);
+    line(x-5,y-8,x-10,y-10);
+    line(x,y,x+5,y-8);
+    line(x,y,x-5,y-8);
+}
